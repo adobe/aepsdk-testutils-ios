@@ -11,103 +11,67 @@ By using the Beta, you hereby acknowledge that the Beta is provided "as is" with
 The Experience Platform test utilities enables easily setting up test cases for Mobile SDKs by providing common functionality like event capture and assertions, mock network request/response, and resetting state.
 
 ## Requirements
-- Xcode 11.0 (or newer)
-- Swift 5.1 (or newer)
+- Xcode 16.0 (or newer)
+- Swift 5.10 (or newer)
+- iOS / tvOS 15.0 (or newer)
 
-## Add test utilities to an application
+> [!IMPORTANT]
+> `AEPTestUtils` is intended for **test targets only**. Never link it into an application or framework target.
+> Several helpers use `@testable import AEPCore` / `@testable import AEPServices`, so `AEPCore` must be built with testability enabled (the default for the `Debug` configuration). Release builds of `AEPTestUtils` are not supported.
 
-### Install utilities
-These are currently the supported installation options:
+## Add test utilities to a test target
 
-#### [CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
+`AEPTestUtils` is distributed only via [Swift Package Manager](https://github.com/apple/swift-package-manager).
 
-```ruby
-# Podfile
-use_frameworks!
+> [!WARNING]
+> Do not add `aepsdk-testutils-ios` as a dependency of an SDK's `Package.swift`. `AEPTestUtils` depends on `AEPCore`, so depending on it from the Core package creates a cyclic package dependency, and depending on it from any other SDK package forces test code onto that SDK's consumers. Instead, reference it from a separate test project (for example, a test `.xcodeproj` that references the SDK package locally).
 
-# for app development, include the following pod
-target 'YOUR_TARGET_NAME' do
-  pod 'AEPCore'
-	pod 'AEPTestUtils'
-end
-```
+### Xcode project
 
-Replace `YOUR_TARGET_NAME` and then, in the `Podfile` directory, type:
+From the Xcode menu select `File > Add Package Dependencies...`, enter `https://github.com/adobe/aepsdk-testutils-ios.git`, and add the `AEPTestUtils` product **only to test targets**.
 
-```ruby
-$ pod install
-```
+### Package.swift (test-only package or test project)
 
-#### [Swift Package Manager](https://github.com/apple/swift-package-manager)
-
-To add the AEPTestUtils Package to your application, from the Xcode menu select:
-
-`File > Swift Packages > Add Package Dependency...`
-
-Enter the URL for the AEPTestUtils package repository: `https://github.com/adobe/aepsdk-test-utils-ios.git`.
-
-When prompted, input a specific version or a range of version for Version rule.
-
-Alternatively, if your project has a `Package.swift` file, you can add AEPTestUtils directly to your dependencies:
-
-```
+```swift
 dependencies: [
-	.package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "4.0.0")),
-	.package(url: "https://github.com/adobe/aepsdk-test-utils-ios.git", .upToNextMajor(from: "1.0.0")),
+    .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.13.0")),
+    .package(url: "https://github.com/adobe/aepsdk-testutils-ios.git", .upToNextMajor(from: "5.13.0"))
 ],
 targets: [
-   	.target(name: "YourTarget",
-    		dependencies: ["AEPCore",
-                       "AEPTestUtils"],
-          	path: "your/path")
+    .testTarget(
+        name: "YourTests",
+        dependencies: [
+            .product(name: "AEPCore", package: "aepsdk-core-ios"),
+            .product(name: "AEPTestUtils", package: "aepsdk-testutils-ios")
+        ]
+    )
 ]
 ```
 
-#### Binaries
+### Testing against a local or unreleased AEPCore
 
-To generate an `AEPTestUtils.xcframework`, run the following command:
+`AEPTestUtils` references `AEPCore` by URL. To test against a local checkout of Core, add the local Core package to the root project (or workspace) **from a folder named `aepsdk-core-ios`**. Swift Package Manager uses the folder name as the package identity, so the local package overrides the remote one and only a single copy of `AEPCore` is built.
 
-```ruby
-$ make archive
-```
+### Version compatibility
 
-This generates the xcframework under the `build` folder. Drag and drop all the `.xcframeworks` to your app target in Xcode.
-
-Repeat these steps for each of the required depdendencies:
-- [AEPCore](https://github.com/adobe/aepsdk-core-ios#binaries)
-
-### Import and usage
-
-<!-- TODO -->
+The major version of `AEPTestUtils` always matches the major version of `AEPCore` it supports.
 
 ## Development
 
-The first time you clone or download the project, you should run the following from the root directory to setup the environment:
+```bash
+make setup-tools      # install git hooks
+make build            # build for iOS and tvOS simulators
+make test             # run the unit tests on iOS and tvOS simulators
+make lint             # requires SwiftLint (brew install swiftlint)
+make test-SPM-integration
+```
 
-~~~
-make pod-install
-~~~
+Open the package in Xcode with `xed .` (or `open Package.swift`).
 
-Subsequently, you can make sure your environment is updated by running the following:
+To develop against a local Core checkout, create a scratch workspace containing this repository and a sibling `aepsdk-core-ios` folder.
 
-~~~
-make pod-update
-~~~
-
-#### Open the Xcode workspace
-Open the workspace in Xcode by running the following command from the root directory of the repository:
-
-~~~
-make open
-~~~
-
-<!-- #### Command line integration
-
-You can run all the test suites from command line:
-
-~~~
-make test
-~~~ -->
+> [!NOTE]
+> If the repository lives in a privacy-protected folder (for example `~/Documents`), keep DerivedData outside of it (the `Makefile` uses `~/Library/Developer/Xcode/DerivedData`), otherwise the simulator cannot load the test bundle.
 
 ## Documentation
 Find further documentation in the [Documentation](./Documentation/) folder.

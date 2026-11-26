@@ -1,5 +1,4 @@
-// swift-tools-version:5.1
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version:5.10
 /*
  Copyright 2023 Adobe. All rights reserved.
  This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -13,18 +12,29 @@
 
 import PackageDescription
 
+// AEPTestUtils is intended to be linked into test targets only.
+// Several helpers use `@testable import AEPCore/AEPServices`, so consumers must build
+// AEPCore with testability enabled (the default for the Debug configuration).
 let package = Package(
     name: "AEPTestUtils",
-    platforms: [.iOS(.v12), .tvOS(.v12)],
+    platforms: [.iOS(.v15), .tvOS(.v15)],
     products: [
         .library(name: "AEPTestUtils", targets: ["AEPTestUtils"])
     ],
     dependencies: [
-        .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.2.0"))
+        .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.13.0"))
     ],
     targets: [
-        .target(name: "AEPTestUtils",
-                dependencies: ["AEPCore", "AEPServices"],
-                path: "Sources")
+        .target(
+            name: "AEPTestUtils",
+            dependencies: [
+                .product(name: "AEPCore", package: "aepsdk-core-ios"),
+                .product(name: "AEPServices", package: "aepsdk-core-ios")
+            ]
+        ),
+        .testTarget(
+            name: "AEPTestUtilsTests",
+            dependencies: ["AEPTestUtils"]
+        )
     ]
 )
