@@ -61,14 +61,25 @@ The major version of `AEPTestUtils` always matches the major version of `AEPCore
 ```bash
 make setup-tools      # install git hooks
 make build            # build for iOS and tvOS simulators
-make test             # run the unit tests on iOS and tvOS simulators
+make test             # run the tests from the SPM test project (local sibling aepsdk-core-ios) on iOS and tvOS
+make package-test     # run the package's test target against the released AEPCore (no sibling checkout needed)
 make lint             # requires SwiftLint (brew install swiftlint)
 make test-SPM-integration
 ```
 
-Open the package in Xcode with `xed .` (or `open Package.swift`).
+### SPM test project
 
-To develop against a local Core checkout, create a scratch workspace containing this repository and a sibling `aepsdk-core-ios` folder.
+`TestApps/AEPTestUtilsSPMTests/AEPTestUtilsSPMTests.xcodeproj` runs the tests against **local** packages: this repository and a sibling `aepsdk-core-ios` checkout (the local Core overrides the Core version required by `Package.swift`, so only one Core is built). Folder names must match the repository names:
+
+```
+<parent>/
+├── aepsdk-core-ios/
+└── aepsdk-testutils-ios/
+```
+
+Open the project, select the `AEPTestUtilsSPMTests` scheme and an iOS or tvOS simulator, and run the tests (⌘U).
+
+To work against the released Core instead, open the package itself with `xed .` (or `open Package.swift`) and use the `AEPTestUtils` scheme.
 
 > [!NOTE]
 > If the repository lives in a privacy-protected folder (for example `~/Documents`), keep DerivedData outside of it (the `Makefile` uses `~/Library/Developer/Xcode/DerivedData`), otherwise the simulator cannot load the test bundle.
