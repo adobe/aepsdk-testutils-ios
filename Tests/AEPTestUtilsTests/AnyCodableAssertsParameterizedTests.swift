@@ -15,6 +15,9 @@ import AEPTestUtils
 import Foundation
 import XCTest
 
+// Parameterized cases use labeled tuples for readability, so the large tuple rule is skipped in this file.
+// swiftlint:disable large_tuple
+
 class AnyCodableAssertsParameterizedTests: XCTestCase, AnyCodableAsserts {
     func testValueMatching() {
         let rawCases: [(expected: Any, actual: Any)] = [

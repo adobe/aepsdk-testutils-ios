@@ -18,6 +18,8 @@ import XCTest
 /// This test suite validates path options work as expected, and at a high level cover:
 /// 1. General path option behavior - ex: subtree scope, multi options
 /// 2. Specific option behavior - ex: KeyMustBeAbsent edge cases
+// This suite keeps all path option cases together, so the type body length rule is skipped for it.
+// swiftlint:disable:next type_body_length
 class AnyCodablePathOptionsTests: XCTestCase, AnyCodableAsserts {
     // MARK: - General path options tests -
     // MARK: Path options

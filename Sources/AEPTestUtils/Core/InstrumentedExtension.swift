@@ -17,6 +17,8 @@ import AEPCore
 import AEPServices
 
 /// Instrumented extension that registers a wildcard listener for intercepting events in current session. Use it along with `TestBase`
+// SwiftLint now runs from CI on this repo; the deprecation message is a single string so the line length rule is skipped here.
+// swiftlint:disable:next line_length
 @available(*, deprecated, message: "A new class for capturing events using MobileCore.registerEventListener will be added in the next version. Please avoid using InstrumentedExtension directly in your tests.")
 public class InstrumentedExtension: NSObject, Extension {
     private static let queue = DispatchQueue(label: "com.adobe.instrumentedextension.syncqueue")
