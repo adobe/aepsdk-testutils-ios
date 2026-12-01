@@ -99,3 +99,6 @@ Pods/
 .bundle/
 vendor/
 
+
+# Library package: consumers resolve their own versions
+/Package.resolved
