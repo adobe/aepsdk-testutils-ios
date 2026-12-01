@@ -61,25 +61,18 @@ The major version of `AEPTestUtils` always matches the major version of `AEPCore
 ```bash
 make setup-tools      # install git hooks
 make build            # build for iOS and tvOS simulators
-make test             # run the tests from the SPM test project (local sibling aepsdk-core-ios) on iOS and tvOS
-make package-test     # run the package's test target against the released AEPCore (no sibling checkout needed)
+make test             # run the tests from the SPM test project on iOS and tvOS
 make lint             # requires SwiftLint (brew install swiftlint)
 make test-SPM-integration
 ```
 
 ### SPM test project
 
-`TestApps/AEPTestUtilsSPMTests/AEPTestUtilsSPMTests.xcodeproj` runs the tests against **local** packages: this repository and a sibling `aepsdk-core-ios` checkout (the local Core overrides the Core version required by `Package.swift`, so only one Core is built). Folder names must match the repository names:
-
-```
-<parent>/
-├── aepsdk-core-ios/
-└── aepsdk-testutils-ios/
-```
+`TestApps/AEPTestUtilsSPMTests/AEPTestUtilsSPMTests.xcodeproj` runs the tests against this repository as a local package (`../..`) and resolves `AEPCore` / `AEPServices` by URL with the same requirement as `Package.swift`. No sibling checkout is needed, so it works the same locally and in CI.
 
 Open the project, select the `AEPTestUtilsSPMTests` scheme and an iOS or tvOS simulator, and run the tests (⌘U).
 
-To work against the released Core instead, open the package itself with `xed .` (or `open Package.swift`) and use the `AEPTestUtils` scheme.
+To test against a local or unreleased Core, drag your local `aepsdk-core-ios` folder into the open project in Xcode (see [Testing against a local or unreleased AEPCore](#testing-against-a-local-or-unreleased-aepcore)). Do not commit that change.
 
 > [!NOTE]
 > If the repository lives in a privacy-protected folder (for example `~/Documents`), keep DerivedData outside of it (the `Makefile` uses `~/Library/Developer/Xcode/DerivedData`), otherwise the simulator cannot load the test bundle.

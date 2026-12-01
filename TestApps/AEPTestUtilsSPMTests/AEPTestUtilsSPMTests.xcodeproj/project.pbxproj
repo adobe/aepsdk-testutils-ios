@@ -115,7 +115,7 @@
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
 				A0D837B606CDCAA315B2B66D /* XCLocalSwiftPackageReference ".." */,
-				AED08B16B87BFC6740CAFC6E /* XCLocalSwiftPackageReference "aepsdk-core-ios" */,
+				AED08B16B87BFC6740CAFC6E /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 920CDCE2FC210FD9B1A4421D /* Products */;
@@ -259,16 +259,23 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
 		};
-		AED08B16B87BFC6740CAFC6E /* XCLocalSwiftPackageReference "aepsdk-core-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-core-ios";
-		};
 /* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AED08B16B87BFC6740CAFC6E /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		2C3FD4153F2450F8525CAC6A /* AEPCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AED08B16B87BFC6740CAFC6E /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = AED08B16B87BFC6740CAFC6E /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPCore;
 		};
 		5DE702C35E82DDA271E5D119 /* AEPTestUtils */ = {
@@ -278,7 +285,7 @@
 		};
 		A2964A18A45676F1036E0103 /* AEPServices */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AED08B16B87BFC6740CAFC6E /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = AED08B16B87BFC6740CAFC6E /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPServices;
 		};
 /* End XCSwiftPackageProductDependency section */
