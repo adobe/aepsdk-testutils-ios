@@ -50,7 +50,15 @@ targets: [
 
 ### Testing against a local or unreleased AEPCore
 
-`AEPTestUtils` references `AEPCore` by URL. To test against a local checkout of Core, add the local Core package to the root project (or workspace) **from a folder named `aepsdk-core-ios`**. Swift Package Manager uses the folder name as the package identity, so the local package overrides the remote one and only a single copy of `AEPCore` is built.
+`AEPTestUtils` references `AEPCore` by URL. To build it against a local Core checkout instead, set `AEPCORE_LOCAL_PATH` to the absolute path of that checkout before resolving packages:
+
+```bash
+export AEPCORE_LOCAL_PATH=/path/to/aepsdk-core-ios
+```
+
+`Package.swift` then uses the local Core, so a project that also references that Core locally (such as Core's own test project) resolves a single `AEPCore` package. `aepsdk-core-ios` sets this variable automatically in its `Makefile` and CI. Without the variable, the released Core is used.
+
+Xcode's local package override also works: add the local Core package to the project **from a folder named `aepsdk-core-ios`**. SwiftPM reports a "Conflicting identity" warning in that case.
 
 ### Version compatibility
 
