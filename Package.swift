@@ -11,16 +11,6 @@
  */
 
 import PackageDescription
-import Foundation
-
-// When AEPCORE_LOCAL_PATH is set (Core CI and local Core development), AEPTestUtils uses that
-// Core checkout instead of the released one, so only one AEPCore package is resolved.
-let coreDependency: Package.Dependency = {
-    if let path = ProcessInfo.processInfo.environment["AEPCORE_LOCAL_PATH"], !path.isEmpty {
-        return .package(name: "aepsdk-core-ios", path: path)
-    }
-    return .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.13.0"))
-}()
 
 // AEPTestUtils is intended to be linked into test targets only.
 // Several helpers use `@testable import AEPCore/AEPServices`, so consumers must build
@@ -32,7 +22,7 @@ let package = Package(
         .library(name: "AEPTestUtils", targets: ["AEPTestUtils"])
     ],
     dependencies: [
-        coreDependency
+        .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.13.0"))
     ],
     targets: [
         .target(
