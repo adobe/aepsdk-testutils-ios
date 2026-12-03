@@ -40,6 +40,14 @@ unit-test-tvos:
 
 test: unit-test-ios unit-test-tvos
 
+# Compiles the AEPTestUtils sources in Swift 6 language mode (temporary Swift 6 package, see Script/test-swift6.sh).
+build-swift6:
+	(sh ./Script/test-swift6.sh build)
+
+# Builds a Swift 6 test target that uses AEPTestUtils from this checkout.
+test-swift6-consumer:
+	(sh ./Script/test-swift6.sh consumer)
+
 # Verifies the package still builds with the minimum supported toolchain (run on Xcode 15.4 in CI).
 build-min-toolchain: build
 

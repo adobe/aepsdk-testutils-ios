@@ -20,6 +20,9 @@ workflows:
       - build-and-spm-integration:
           requires:
             - validate-code
+      - swift6:
+          requires:
+            - validate-code
       - build-min-toolchain:
           requires:
             - validate-code
@@ -87,6 +90,19 @@ jobs:
       - run:
           name: SPM consumer integration
           command: make test-SPM-integration
+
+  swift6:
+    macos:
+      xcode: 27.0.0
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - run:
+          name: Build AEPTestUtils in Swift 6 language mode
+          command: make build-swift6
+      - run:
+          name: Swift 6 consumer
+          command: make test-swift6-consumer
 
   # Minimum supported toolchain is Xcode 15.3 / Swift 5.10; 15.4 is the oldest image CircleCI provides.
   build-min-toolchain:
