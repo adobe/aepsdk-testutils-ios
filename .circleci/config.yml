@@ -20,7 +20,7 @@ workflows:
       - build-and-spm-integration:
           requires:
             - validate-code
-      - swift6:
+      - build-swift6:
           requires:
             - validate-code
       - build-min-toolchain:
@@ -91,7 +91,7 @@ jobs:
           name: SPM consumer integration
           command: make test-SPM-integration
 
-  swift6:
+  build-swift6:
     macos:
       xcode: 27.0.0
     resource_class: m4pro.medium
