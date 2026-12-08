@@ -15,9 +15,12 @@ import XCTest
 
 @testable import AEPServices
 
-/// Overriding `NetworkService` used for tests that require real outgoing network requests.
-public class RealNetworkService: NetworkService {
+/// `Networking` implementation used for tests that require real outgoing network requests.
+/// Wraps `NetworkService` instead of subclassing it: SPM consumers that subclass the internal
+/// `NetworkService` across modules can get a mismatched vtable layout and crash on dispatch.
+public class RealNetworkService: Networking {
     private let helper: NetworkRequestHelper = NetworkRequestHelper()
+    private let networkService: Networking = NetworkService()
 
     /// Flag that indicates if the ``connectAsync(networkRequest:completionHandler:)`` method was called.
     /// Note that this property does not await and returns the value immediately.
@@ -37,11 +40,11 @@ public class RealNetworkService: NetworkService {
         helper.orderedNetworkRequests.count
     }
 
-    public override init() {}
+    public init() {}
 
-    public override func connectAsync(networkRequest: NetworkRequest, completionHandler: ((HttpConnection) -> Void)? = nil) {
+    public func connectAsync(networkRequest: NetworkRequest, completionHandler: ((HttpConnection) -> Void)? = nil) {
         helper.recordSentNetworkRequest(networkRequest)
-        super.connectAsync(networkRequest: networkRequest, completionHandler: { (connection: HttpConnection) in
+        networkService.connectAsync(networkRequest: networkRequest, completionHandler: { (connection: HttpConnection) in
             self.helper.addResponse(for: networkRequest, responseConnection: connection)
             self.helper.countDownExpected(networkRequest: networkRequest)
 
